@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium PDF Book Library</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px rgba(255,255,255,0.1) solid; }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 min-h-screen">
+
+    <!-- Header / Navbar -->
+    <nav class="border-b border-slate-800 bg-[#0f172a]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-2.5 rounded-xl shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-book-open text-xl text-white"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">BOOI.io</span>
+            </div>
+            <a href="#upload-section" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-indigo-600/20 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Book
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-7xl mx-auto px-6 pt-16 pb-12 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+            Discover & Share <br><span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Premium PDF Books</span>
+        </h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-base md:text-lg mb-10">
+            Open-source premium digital library. Upload your favorite books or download curated PDFs instantly without any hassle.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24 grid grid-cols-1 lg:grid-cols-3 gap-10">
+        
+        <!-- Left/Middle Column: Book List -->
+        <section class="lg:col-span-2 space-y-8">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-semibold tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-orange-500"></i> Available Books
+                </h2>
+                <span id="book-count" class="text-xs font-semibold bg-slate-800 text-slate-400 px-3 py-1 rounded-full border border-slate-700">0 Books</span>
+            </div>
+
+            <!-- Books Grid Container -->
+            <div id="books-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Books will be loaded here dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Right Column: Upload Section -->
+        <section id="upload-section" class="lg:col-span-1">
+            <div class="glass p-8 rounded-2xl sticky top-28 border border-slate-800 bg-slate-900/40">
+                <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-feather text-purple-400"></i> Contribute a Book
+                </h3>
+                
+                <form id="upload-form" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Book Title</label>
+                        <input type="text" id="book-title" required placeholder="e.g. The Alchemist" 
+                            class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Author Name</label>
+                        <input type="text" id="book-author" required placeholder="e.g. Paulo Coelho" 
+                            class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Upload PDF File</label>
+                        <div class="relative group cursor-pointer border-2 border-dashed border-slate-800 hover:border-indigo-500/50 rounded-xl transition-colors bg-slate-950/30">
+                            <input type="file" id="book-file" accept=".pdf" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            <div class="p-8 text-center">
+                                <i class="fa-solid fa-file-pdf text-3xl text-slate-600 group-hover:text-indigo-400 mb-3 transition-colors" id="upload-icon"></i>
+                                <p class="text-sm text-slate-400 font-medium" id="file-label">Drag & drop or browse</p>
+                                <p class="text-xs text-slate-600 mt-1">PDF format only</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-medium py-3.5 rounded-xl transition-all duration-300 shadow-lg shadow-indigo-600/10 text-sm mt-4">
+                        Publish Book
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS Code Link -->
+    <script src="app.js"></script>
+</body>
+</html>
